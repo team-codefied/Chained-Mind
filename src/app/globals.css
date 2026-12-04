@@ -66,6 +66,7 @@ body {
   font-weight: 500;
 }
 
+@layer components {
 .btn {
   display: inline-flex;
   align-items: center;
@@ -94,6 +95,7 @@ body {
 .btn-ghost:hover {
   background: rgba(242, 238, 229, 0.1);
   border-color: var(--color-steel);
+}
 }
 
 :focus-visible {

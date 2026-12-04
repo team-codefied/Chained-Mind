@@ -6,7 +6,7 @@ type Variant = "solid" | "ghost" | "light";
 const styles: Record<Variant, string> = {
   solid: "btn btn-solid",
   ghost: "btn btn-ghost",
-  light: "btn border-midnight text-midnight hover:bg-midnight hover:text-ivory",
+  light: "btn border-midnight text-midnight hover:bg-midnight hover:text-ivory hover:border-midnight",
 };
 
 export function BuyButton({ className = "", variant = "solid", label = "Buy on Amazon" }: { className?: string; variant?: Variant; label?: string }) {
