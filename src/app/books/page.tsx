@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { BuyButton } from "@/components/BuyButton";
 import { JsonLd } from "@/components/JsonLd";
-import { ChainLinks, CircuitBackground, GlowOrbs, ParallaxCover } from "@/components/Graphics";
+import { CircuitBackground } from "@/components/Graphics";
 import { BUY_URL, AUTHOR, BOOK, CHAPTERS, SITE_URL, SUBTITLE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -42,57 +42,50 @@ export default function Books() {
         }}
       />
 
-      {/* Hero: the book up front */}
-      <section className="grain relative isolate overflow-hidden bg-gradient-to-b from-midnight via-navy to-teal/50 pb-28 pt-36">
-        <GlowOrbs />
-        <CircuitBackground className="opacity-50" />
-        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <p className="eyebrow mb-6">Featured Publication</p>
-            <h1 className="display text-6xl sm:text-7xl lg:text-8xl">CHAINED MIND</h1>
-            <p className="mt-5 text-2xl font-light italic text-steel">Manipulated Under Pressure</p>
-            <p className="mt-2 text-xs uppercase tracking-[0.3em] text-ivory/60">A memoir by Michael Oleniacz</p>
-            <p className="mt-8 max-w-lg text-lg leading-relaxed text-ivory/75">
-              An honest, first-person account of addiction, psychological struggle and incarceration, from a village in Poland to the streets of New York.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <BuyButton label="Buy on Amazon" />
-              <a href="#inside" className="btn btn-ghost">Inside the Book</a>
-            </div>
-            <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-steel/25 pt-6 text-xs uppercase tracking-[0.2em] text-ivory/60">
-              <li>Memoir</li>
-              <li>13 Chapters</li>
-              <li>English</li>
-            </ul>
+      {/* Hero: typographic banner, cover as a faint backdrop */}
+      <section className="grain relative isolate overflow-hidden bg-midnight pb-24 pt-44">
+        <Image
+          src="/images/chained-mind-cover.jpg"
+          alt=""
+          aria-hidden
+          fill
+          priority
+          sizes="100vw"
+          className="-z-10 scale-125 object-cover opacity-[0.14] blur-2xl"
+        />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-midnight/60 via-navy/70 to-navy" />
+        <div className="relative mx-auto max-w-5xl px-6 text-center">
+          <p className="eyebrow mb-6">Books</p>
+          <h1 className="display text-5xl sm:text-7xl lg:text-8xl">CHAINED MIND</h1>
+          <p className="mt-6 text-2xl font-light italic text-steel sm:text-3xl">Manipulated Under Pressure</p>
+          <div className="mx-auto my-8 flex items-center justify-center gap-4 text-xs uppercase tracking-[0.3em] text-ivory/60">
+            <span className="h-px w-12 bg-steel/50" />
+            By Michael Oleniacz
+            <span className="h-px w-12 bg-steel/50" />
           </div>
+        </div>
+      </section>
 
-          <div className="relative mx-auto w-full max-w-sm">
-            <ChainLinks count={6} className="absolute -top-20 left-1/2 hidden -translate-x-1/2 opacity-70 sm:flex" />
-            <div className="absolute -inset-10 rounded-full bg-steel/20 blur-3xl" />
-            <ParallaxCover>
+      {/* Book detail: cover + synopsis on ivory */}
+      <section className="bg-ivory py-28 text-midnight">
+        <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-[0.8fr_1.2fr]">
+          <Reveal className="mx-auto">
+            <div className="relative [perspective:1400px]">
               <Image
                 src="/images/chained-mind-cover.jpg"
                 alt="CHAINED MIND: Manipulated Under Pressure by Michael Oleniacz – book cover"
                 width={1323}
                 height={2000}
-                priority
-                sizes="(max-width: 1024px) 80vw, 400px"
-                className="relative w-full shadow-[0_40px_90px_-20px_rgba(0,0,0,0.85)] ring-1 ring-steel/30"
+                sizes="(max-width: 640px) 256px, 340px"
+                className="book-3d w-64 [transform:rotateY(-14deg)] sm:w-80"
               />
-            </ParallaxCover>
-          </div>
-        </div>
-      </section>
-
-      {/* Synopsis: light editorial band */}
-      <section className="bg-ivory py-28 text-midnight">
-        <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-[1fr_1fr]">
-          <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.32em] text-teal">About the Book</p>
-            <h2 className="display mt-5 text-4xl leading-[1.1] sm:text-5xl">What happens when life&rsquo;s struggles become impossible to ignore?</h2>
+              <div aria-hidden className="mx-auto mt-10 h-4 w-52 rounded-[50%] bg-midnight/25 blur-xl" />
+            </div>
           </Reveal>
           <Reveal delay={0.1}>
-            <div className="space-y-6 text-lg leading-relaxed text-midnight/80">
+            <p className="text-xs font-medium uppercase tracking-[0.32em] text-teal">About the Book</p>
+            <h2 className="display mt-5 text-3xl leading-[1.1] sm:text-4xl">What happens when life&rsquo;s struggles become impossible to ignore?</h2>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-midnight/80">
               <p>
                 CHAINED MIND is an autobiographical account of Michael Oleniacz&rsquo;s experiences, tracing his journey from Poland to New York and through
                 the challenges of addiction, psychological suffering, crime, and incarceration.
@@ -103,14 +96,10 @@ export default function Books() {
                 psychological struggles, and the circumstances that shape a person&rsquo;s life.
               </p>
             </div>
-            <dl className="mt-10 grid grid-cols-3 border-y border-midnight/15 py-6">
-              {DETAILS.filter(([k]) => ["Format", "Chapters", "Language"].includes(k)).map(([k, v]) => (
-                <div key={k}>
-                  <dt className="text-[0.65rem] uppercase tracking-[0.22em] text-teal">{k}</dt>
-                  <dd className="mt-1 text-sm font-semibold sm:text-base">{v}</dd>
-                </div>
-              ))}
-            </dl>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <BuyButton variant="dark" />
+              <a href="#inside" className="btn border-midnight text-midnight hover:bg-midnight hover:text-ivory">Inside the Book</a>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -156,8 +145,7 @@ export default function Books() {
       {/* Buy */}
       <section className="grain relative overflow-hidden bg-gradient-to-br from-teal to-navy py-24">
         <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-10 px-6 text-center md:flex-row md:text-left">
-          <Image src="/images/chained-mind-cover.jpg" alt="CHAINED MIND book cover" width={1323} height={2000} sizes="144px" className="book-3d w-28 md:w-36" />
-          <div className="flex-1">
+                    <div className="flex-1">
             <h2 className="display text-3xl sm:text-4xl">Read the story behind the person.</h2>
             <p className="mt-3 text-ivory/70">CHAINED MIND: Manipulated Under Pressure is available now on Amazon.</p>
           </div>
@@ -166,33 +154,6 @@ export default function Books() {
             <Link href="/contact?subject=Book%20Inquiry" className="btn btn-ghost">
               Book Inquiry <ArrowRight size={16} />
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Future publications */}
-      <section className="py-28">
-        <div className="mx-auto max-w-6xl px-6">
-          <Reveal className="mb-12">
-            <p className="eyebrow mb-4">Library</p>
-            <h2 className="display text-4xl sm:text-5xl">All Publications</h2>
-          </Reveal>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <Reveal>
-              <a href={BUY_URL} target="_blank" rel="noopener noreferrer" className="group block">
-                <div className="overflow-hidden border border-steel/25 transition duration-500 group-hover:-translate-y-2 group-hover:border-steel">
-                  <Image src="/images/chained-mind-cover.jpg" alt="CHAINED MIND cover" width={1323} height={2000} sizes="280px" className="w-full" />
-                </div>
-                <h3 className="mt-4 font-semibold">CHAINED MIND</h3>
-                <p className="text-sm text-ivory/55">Manipulated Under Pressure</p>
-              </a>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="flex aspect-[1323/2000] flex-col items-center justify-center gap-3 border border-dashed border-steel/40 text-center text-steel/70">
-                <Plus size={28} strokeWidth={1.2} />
-                <span className="px-6 text-xs uppercase tracking-[0.25em]">Next title coming soon</span>
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
