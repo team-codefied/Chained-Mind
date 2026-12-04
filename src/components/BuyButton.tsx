@@ -1,0 +1,18 @@
+import { ArrowUpRight } from "lucide-react";
+import { BUY_URL } from "@/lib/site";
+
+type Variant = "solid" | "ghost" | "light";
+
+const styles: Record<Variant, string> = {
+  solid: "btn btn-solid",
+  ghost: "btn btn-ghost",
+  light: "btn border-midnight text-midnight hover:bg-midnight hover:text-ivory",
+};
+
+export function BuyButton({ className = "", variant = "solid", label = "Buy on Amazon" }: { className?: string; variant?: Variant; label?: string }) {
+  return (
+    <a href={BUY_URL} target="_blank" rel="noopener noreferrer" className={`${styles[variant]} ${className}`}>
+      {label} <ArrowUpRight size={16} />
+    </a>
+  );
+}
